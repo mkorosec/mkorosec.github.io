@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Building B</title>  <script type="module" crossorigin src="../../assets/index-CCrk0otX.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="../../assets/OrbitControls-D88bBUy6.js">
+  <link rel="modulepreload" crossorigin href="../../assets/BufferGeometryUtils-DNcTrYnN.js">
+  <link rel="stylesheet" crossorigin href="../../assets/index-ChE0Cerq.css">
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 36V14L20 4l18 10v22L21 44 3 36Zm0-22 18 10 17-10M21 24v20M12 40V20l17-11M30 40V20L12 9"/></svg><div><h1>Building B</h1><p>Residential reconstruction</p></div></div>
+<div class="tools"><button id="help" aria-label="Navigation help" data-icon="help"></button></div></header>
+<main><div id="viewport"><canvas tabindex="0" aria-label="Interactive building. Arrow keys orbit. Plus and minus zoom."></canvas><div id="error" hidden role="alert"></div></div>
+<button id="menu" data-icon="layers">Explore</button>
+<aside>
+<section><h2>Floor</h2><div class="tabs" id="floors"><button data-f="-1">All</button><button data-f="0">Ground</button><button data-f="1">Upper</button></div></section>
+<section><h2>Spaces</h2><div id="spaces"></div></section>
+<section><h2>Layers</h2><button class="toggle" id="roof" data-icon="roof" aria-pressed="true">Roof<i></i></button><button class="toggle" id="cut" data-icon="cut" aria-pressed="false">Cutaway<i></i></button></section>
+</aside>
+<div id="status" hidden></div>
+<nav><button data-view="orbit" data-icon="cube">3D view</button><button data-view="front" data-icon="front">Front</button><button data-view="top" data-icon="plan">Overhead</button></nav>
+<div id="zoom"><button data-icon="plus" aria-label="Zoom in"></button><button data-icon="minus" aria-label="Zoom out"></button><button data-icon="reset" aria-label="Reset model"></button></div>
+</main>
+
+<dialog id="guide"><div class="bar"><h3>Explore the model</h3><button data-icon="close" aria-label="Close"></button></div>
+<p>Drag to orbit. Use two fingers to pan or pinch to zoom. A mouse wheel zooms and right-drag pans.</p>
+<p>Select a space to open its floor and highlight the unit. Select it again to clear the highlight. Overhead follows the drawings, with Space F at top left.</p>
+<p>Use arrow keys to orbit, + and − to zoom, and R to reset. Tab moves between controls. Escape closes a panel.</p>
+<p>Plans govern the layout. Heights, roof pitch, landscaping and furnishings are approximate.</p></dialog></body></html>
