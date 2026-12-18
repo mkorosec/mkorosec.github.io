@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#183c48" />
+    <title>Sabunike · Adriatic Explorer</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-EMtHY56w.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-DcHRsLJn.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-C9vKXUTu.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BZzQvuBa.css">
+  </head>
+  <body>
+    <main>
+      <canvas
+        tabindex="0"
+        aria-label="Explore Sabunike by boat. WASD or arrows to move, drag to look, M for places, C for camera, R to reset."
+      ></canvas>
+      <div id="status" role="status" aria-busy="true">Loading Sabunike…</div>
+      <div id="hud" hidden>
+        <nav aria-label="Boat controls">
+          <button
+            id="places"
+            aria-label="Points of interest"
+            title="Points of interest (M)"
+            aria-expanded="false"
+            aria-controls="guide"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z" />
+              <circle cx="12" cy="10" r="2.7" />
+            </svg>
+          </button>
+          <button id="camera" aria-label="Change camera" title="Change camera (C)">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7h4l2-3h6l2 3h4v13H3Z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+          </button>
+          <button id="reset" aria-label="Reset boat" title="Reset boat (R)">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6" /></svg>
+          </button>
+          <button id="help" aria-label="Show controls" title="Controls (?)" aria-expanded="false">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.3 9a2.75 2.75 0 1 1 4.1 2.4Q12 12 12 14m0 2.7v.1" />
+            </svg>
+          </button>
+        </nav>
+        <div id="guide" hidden>
+          <div id="chart">
+            <div class="chart-head">
+              <strong>Bay of Nin</strong>
+              <button
+                id="detail-map"
+                aria-label="Zoom to selected place"
+                title="Zoom to selected place"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24">
+                  <circle cx="10" cy="10" r="6.8" />
+                  <path d="m15 15 6 6M7 10h6" />
+                  <path id="plus" d="M10 7v6" />
+                </svg>
+              </button>
+              <button id="fold" aria-label="Collapse map" aria-expanded="true" title="Collapse map">
+                <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" /></svg>
+                <svg class="map-icon" viewBox="0 0 24 24">
+                  <path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" />
+                </svg>
+              </button>
+            </div>
+            <svg id="map" viewBox="0 0 250 208" role="group" aria-label="North-up map of the bay">
+              <defs>
+                <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse">
+                  <path d="M29 0H0V29" fill="none" stroke="#aadce5" stroke-opacity=".14" stroke-width="1" />
+                </pattern>
+              </defs>
+              <g id="geography">
+                <path id="coast" />
+                <path id="marsh" />
+                <path id="saltworks" />
+                <path id="canals" />
+                <path id="strands" />
+                <g class="detail-only">
+                  <path id="streets" />
+                  <path id="paths" />
+                  <path id="ramparts" />
+                  <path id="churches" />
+                </g>
+                <path id="crossings" />
+              </g>
+              <rect width="250" height="208" fill="url(#grid)" />
+              <g id="map-keys">
+                <path d="M229 23l-5 15 5-3 5 3Z" fill="#eafffb" />
+                <text x="229" y="18" text-anchor="middle">N</text>
+                <path d="M13 191v4h29v-4" stroke="#d7f0eb" stroke-width="1.25" fill="none" />
+                <text id="scale" x="12" y="186">500 m</text>
+              </g>
+              <path id="sightline" />
+              <g id="pins"></g>
+              <g id="vessel">
+                <circle r="10" fill="#87f4ff" opacity=".27" />
+                <path d="M0-8 5.3 6 0 4-5.3 6Z" fill="#fff" stroke="#09344b" stroke-width="1.3" />
+              </g>
+            </svg>
+            <div class="target-panel">
+              <div class="choice">
+                <select id="target" aria-label="Point of interest"></select>
+                <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+              </div>
+              <div class="readings">
+                <svg viewBox="0 0 24 24" id="direction" role="img" aria-label="Direction from bow">
+                  <title>Direction relative to the bow</title>
+                  <path d="m12 2 7 19-7-4-7 4Z" />
+                </svg>
+                <span id="range"></span><span id="bearing"></span>
+              </div>
+              <div class="actions">
+                <button id="look" title="Point the camera at this landmark">Look at</button>
+                <button id="visit" title="Move the boat to open water nearby">Start nearby</button>
+              </div>
+              <button id="apartment">
+                <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-2v11h5v-6h4v6h5V9" /></svg>
+                <span>Set apartment pin</span>
+                <span class="short-name" aria-hidden="true">Apartment</span>
+              </button>
+            </div>
+          </div>
+          <div id="nearby" aria-hidden="true"></div>
+          <div id="marker" aria-hidden="true">
+            <div id="tag"><b></b><small></small></div>
+            <i></i>
+          </div>
+        </div>
+        <dialog id="pin-dialog" aria-labelledby="pin-title">
+          <form method="dialog" autocomplete="off">
+            <h2 id="pin-title" tabindex="-1" autofocus>Apartment pin</h2>
+            <p>
+              Drag to explore, then tap to place your pin. You can also paste decimal coordinates. The pin
+              stays in this browser.
+            </p>
+            <div class="picker">
+              <svg
+                id="pin-map"
+                viewBox="0 0 400 220"
+                role="img"
+                aria-label="Local map, north up. Tap to set the coordinates below."
+              >
+                <g id="pin-ground">
+                  <use href="#coast" />
+                  <use href="#marsh" />
+                  <use href="#saltworks" />
+                  <use href="#canals" />
+                  <use href="#strands" />
+                  <use href="#paths" />
+                  <use href="#streets" />
+                  <use href="#crossings" />
+                  <use href="#ramparts" />
+                  <use href="#churches" />
+                </g>
+                <g id="pin-labels"></g>
+                <g id="pin-point" visibility="hidden">
+                  <circle r="14" fill="#ffb05b" opacity=".34" />
+                  <circle r="6" fill="#ffbd67" stroke="#fff" stroke-width="2.5" />
+                </g>
+                <path d="M12 194v5h40v-5" stroke="white" stroke-width="1.5" fill="none" />
+                <text id="pin-scale" x="11" y="188">100 m</text>
+              </svg>
+              <div class="magnify">
+                <button type="button" id="pin-plus" aria-label="Zoom in">+</button>
+                <button type="button" id="pin-minus" aria-label="Zoom out">−</button>
+              </div>
+              <small>© OpenStreetMap contributors</small>
+            </div>
+            <label for="coordinates">Latitude, longitude</label>
+            <input
+              id="coordinates"
+              type="text"
+              spellcheck="false"
+              autocomplete="off"
+              aria-describedby="pin-error"
+              placeholder="44.26…, 15.16…"
+              required
+            />
+            <p id="pin-error" role="alert"></p>
+            <label class="save"><input id="remember" type="checkbox" /> Remember on this device</label>
+            <div class="actions">
+              <button id="forget" type="button" hidden>Remove</button>
+              <button id="cancel" type="button">Cancel</button>
+              <button id="save" type="submit">Set pin</button>
+            </div>
+          </form>
+        </dialog>
+        <aside hidden>
+          <strong>Sabunike</strong> · Bay of Nin, Croatia
+          <p>
+            Hold W to accelerate. Hold S to brake, then reverse. Space stops the boat. Steer with A and D or
+            use the arrow keys.
+          </p>
+          <p>
+            Drag to look around. Scroll or pinch to zoom out above the bay. C changes camera. R resets the
+            boat. Esc centres the view and releases focus.
+          </p>
+          <p>
+            Press M or tap the pin to choose a place or mark your apartment. The arrow shows the direction
+            from the bow. Distance is a straight line. Look at turns the camera. Start nearby moves the boat.
+          </p>
+          <p class="touch-help">
+            Hold ↑ for power and ↓ for reverse. Hold both to stop. Drag from the side margins to scroll away.
+          </p>
+          <small>Recreated coast and simulated depths. Never use for navigation.</small>
+        </aside>
+        <div id="speed">
+          <svg viewBox="0 0 48 48">
+            <path d="M7 36A21 21 0 1 1 41 36" stroke-dasharray="1 3.65" />
+            <path id="pointer" d="M24 3v7" /></svg
+          ><span>0.0</span><small>KN</small>
+        </div>
+        <div id="hints">
+          <kbd>W</kbd><kbd>S</kbd> Throttle <i></i><kbd>A</kbd><kbd>D</kbd> Steer <i></i>Drag to look <i></i
+          ><kbd>R</kbd> Reset <i></i><kbd>M</kbd> Places
+        </div>
+        <div id="touch">
+          <section>
+            <button data-code="KeyA" aria-label="Steer left">←</button
+            ><button data-code="KeyD" aria-label="Steer right">→</button>
+          </section>
+          <section>
+            <button data-code="KeyS" aria-label="Brake and reverse">↓</button
+            ><button data-code="KeyW" aria-label="Accelerate">↑</button>
+          </section>
+        </div>
+        <div id="notice" role="status"></div>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+          >© OpenStreetMap contributors</a
+        >
+      </div>
+    </main>
+  </body>
+</html>
