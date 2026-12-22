@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Credits · Adriatic Explorer</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        font-size: 100%;
+      }
+      body {
+        margin: 0;
+        background: #f7f5f0;
+        color: #1b2a32;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3rem;
+      }
+      h1 {
+        font-size: 1.75rem;
+        line-height: 1.2;
+        margin: 0 0 0.5rem;
+      }
+      h2 {
+        font-size: 1.35rem;
+        line-height: 1.25;
+        margin: 2.25rem 0 0.5rem;
+        border-bottom: 2px solid #d8d2c4;
+        padding-bottom: 0.25rem;
+      }
+      h3 {
+        font-size: 1.125rem;
+        margin: 0 0 0.25rem;
+      }
+      p,
+      li {
+        overflow-wrap: anywhere;
+      }
+      article {
+        background: #fffdf8;
+        border: 1px solid #ddd6c6;
+        border-radius: 0.5rem;
+        padding: 1rem 1.25rem;
+        margin: 0.75rem 0;
+      }
+      blockquote {
+        margin: 0.5rem 0;
+        padding: 0.5rem 1rem;
+        border-left: 4px solid #c9c0ab;
+        background: #f2efe6;
+      }
+      a {
+        color: #17457a;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.15em;
+      }
+      a:hover {
+        color: #0e2f52;
+      }
+      a:focus-visible {
+        outline: 3px solid #b34700;
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      code {
+        font-size: 0.95em;
+        overflow-wrap: anywhere;
+      }
+      .meta {
+        margin: 0;
+        font-size: 1rem;
+        color: #3d4c55;
+      }
+      footer {
+        margin-top: 2.5rem;
+        font-size: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Credits</h1>
+        <p>
+          Where the map, hills, surfaces and code of the Adriatic Explorer come from. The full
+          notices are kept with the build in <a href="../SOURCES.txt">SOURCES.txt</a>.
+          <a href="../">Back to the viewer</a>.
+        </p>
+      </header>
+
+      <section aria-labelledby="the-map">
+        <h2 id="the-map">The map</h2>
+        <article data-files="src/terrain/shore.json src/terrain/bay.json">
+          <h3>Coastline, streets and landmarks</h3>
+          <p>
+            © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>,
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.
+            The projected coordinate data in
+            <a href="../shore.json">shore.json</a> and <a href="../bay.json">bay.json</a>
+            are provided under the same licence.
+          </p>
+        </article>
+        <article data-files="src/world/areas/sabunike.json">
+          <h3>Building outlines in Sabunike</h3>
+          <p>
+            © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>,
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.
+            Prepared for a later version of the village and not shown yet. The outlines in
+            <a href="../sabunike.json">sabunike.json</a> are provided under the same licence. They carry no names,
+            addresses or house numbers. Every height and nearly all storeys and roofs are guesses, marked as such.
+          </p>
+        </article>
+      </section>
+
+      <section aria-labelledby="the-hills">
+        <h2 id="the-hills">The hills</h2>
+        <article data-files="public/assets/ridge.webp src/terrain/hills.json">
+          <h3>Copernicus GLO-30</h3>
+          <blockquote>
+            Mountain panorama (assets/ridge.webp) and outer terrain relief
+            produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+          </blockquote>
+          <p>
+            The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30
+          </p>
+          <p class="meta">
+            Licence:
+            <a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf" target="_blank" rel="noopener">License-COPDEM-30.pdf</a>
+          </p>
+        </article>
+      </section>
+
+      <section aria-labelledby="surfaces-and-code">
+        <h2 id="surfaces-and-code">Surfaces and code</h2>
+        <article data-files="public/assets/sand.webp">
+          <h3>Gravelly Sand texture</h3>
+          <p>
+            <a href="https://polyhaven.com/a/gravelly_sand" target="_blank" rel="noopener">Gravelly Sand by Dario Barresi, Poly Haven</a>,
+            CC0. Used for the beach grain; the shader recolours it.
+          </p>
+        </article>
+        <article data-files="">
+          <h3>Three.js</h3>
+          <p>
+            Three.js r180, <a href="../THREE-LICENSE.txt">MIT</a>, see
+            <a href="../THREE-LICENSE.txt">THREE-LICENSE.txt</a>.
+          </p>
+        </article>
+        <article data-files="">
+          <h3>Application code</h3>
+          <p>Written for this project; bundled into the viewer at build time.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="made-for-this-project">
+        <h2 id="made-for-this-project">Made for this project</h2>
+        <article data-files="public/assets/plants.webp public/assets/clouds.webp">
+          <h3>Plants and clouds</h3>
+          <p>
+            Original seeded plant atlas (<code>public/assets/plants.webp</code>) and original
+            generated cloud bank (<code>public/assets/clouds.webp</code>). No photographic inputs.
+          </p>
+        </article>
+        <article data-files="public/assets/bed.png public/assets/surface.png public/assets/strand.webp">
+          <h3>Shore, bed and strand materials</h3>
+          <p>
+            Original procedurally generated seabed, surface and strand maps
+            (<code>public/assets/bed.png</code>, <code>public/assets/surface.png</code>,
+            <code>public/assets/strand.webp</code>). No input images.
+          </p>
+        </article>
+        <article data-files="">
+          <h3>Water, boats and sound</h3>
+          <p>
+            Water, boats, wake and the ambient sound are original and generated in the browser.
+            No recordings, third-party audio or audio files are used.
+          </p>
+        </article>
+      </section>
+
+      <section aria-labelledby="real-or-guessed">
+        <h2 id="real-or-guessed">Real or guessed</h2>
+        <article data-files="">
+          <p>
+            The coast, roads and landmarks are mapped from OpenStreetMap. Depths, heights,
+            façades, gardens and most houses are invented. Visual approximation only — not for
+            navigation.
+          </p>
+        </article>
+      </section>
+
+      <footer>
+        <p>
+          Full notices: <a href="../SOURCES.txt">SOURCES.txt</a> ·
+          <a href="../">Back to the viewer</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

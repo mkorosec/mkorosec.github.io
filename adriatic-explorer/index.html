@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#183c48" />
     <title>Sabunike · Adriatic Explorer</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-EMtHY56w.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-core-DcHRsLJn.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-C9vKXUTu.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BZzQvuBa.css">
+    <script type="module" crossorigin src="./assets/index-ClPWrSKb.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-Dl5YgA0k.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-53GDolfP.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cu6NO130.css">
   </head>
   <body>
     <main>
@@ -36,6 +36,36 @@
             <svg viewBox="0 0 24 24">
               <path d="M3 7h4l2-3h6l2 3h4v13H3Z" />
               <circle cx="12" cy="13" r="4" />
+            </svg>
+          </button>
+          <button id="drone" aria-label="Launch drone" title="Launch drone (F)" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <circle cx="5.5" cy="5.5" r="2.5" />
+              <circle cx="18.5" cy="5.5" r="2.5" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+              <path d="m7.7 7.7 2.3 2.3m4-2.3 2.3-2.3M7.7 16.3l2.3-2.3m4 2.3 2.3 2.3" />
+              <rect x="10" y="10" width="4" height="4" rx="1.2" />
+            </svg>
+          </button>
+          <button id="daylight" data-value="afternoon" aria-label="Daylight" title="Daylight (L)">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+            </svg>
+          </button>
+          <button id="water" data-value="calm" aria-label="Water" title="Water (B)">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 9c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2" />
+              <path d="M2 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2" />
+            </svg>
+          </button>
+          <button id="sound" data-value="off" aria-pressed="false" aria-label="Sound" title="Sound (V)">
+            <svg viewBox="0 0 24 24">
+              <path class="speaker" d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4Z" />
+              <path class="arc" d="M15.3 9.4a4 4 0 0 1 0 5.2" />
+              <path class="arc" d="M17.9 7a7.4 7.4 0 0 1 0 10" />
+              <path class="slash" d="M4.6 4.6l14.8 14.8" />
             </svg>
           </button>
           <button id="reset" aria-label="Reset boat" title="Reset boat (R)">
@@ -197,11 +227,14 @@
           <strong>Sabunike</strong> · Bay of Nin, Croatia
           <p>
             Hold W to accelerate. Hold S to brake, then reverse. Space stops the boat. Steer with A and D or
-            use the arrow keys.
+            use the arrow keys. Hold Shift together with W for a turbo boost.
           </p>
           <p>
             Drag to look around. Scroll or pinch to zoom out above the bay. C changes camera. R resets the
             boat. Esc centres the view and releases focus.
+          </p>
+          <p>
+            V or the speaker button turns the sound of waves, wind and engine on or off.
           </p>
           <p>
             Press M or tap the pin to choose a place or mark your apartment. The arrow shows the direction
@@ -209,6 +242,7 @@
           </p>
           <p class="touch-help">
             Hold ↑ for power and ↓ for reverse. Hold both to stop. Drag from the side margins to scroll away.
+            Hold the amber button above ↑ for full throttle with turbo.
           </p>
           <small>Recreated coast and simulated depths. Never use for navigation.</small>
         </aside>
@@ -219,8 +253,9 @@
           ><span>0.0</span><small>KN</small>
         </div>
         <div id="hints">
-          <kbd>W</kbd><kbd>S</kbd> Throttle <i></i><kbd>A</kbd><kbd>D</kbd> Steer <i></i>Drag to look <i></i
-          ><kbd>R</kbd> Reset <i></i><kbd>M</kbd> Places
+          <kbd>W</kbd><kbd>S</kbd> Throttle <i></i><kbd>Shift</kbd> Turbo <i></i><kbd>A</kbd><kbd>D</kbd> Steer <i></i>Drag <i></i
+          ><kbd>R</kbd> Reset <i></i><kbd>M</kbd> Places <i></i><kbd>F</kbd> Drone <i></i><kbd>L</kbd> Day <i></i><kbd>B</kbd> Water <i></i><kbd>V</kbd> Sound <i></i><kbd>Q</kbd><kbd>E</kbd>
+          Down/Up
         </div>
         <div id="touch">
           <section>
@@ -229,13 +264,24 @@
           </section>
           <section>
             <button data-code="KeyS" aria-label="Brake and reverse">↓</button
-            ><button data-code="KeyW" aria-label="Accelerate">↑</button>
+            ><span class="boost"
+              ><button data-code="Turbo" aria-label="Turbo"
+                ><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6M6 20l6-6 6 6" /></svg></button
+              ><button data-code="KeyW" aria-label="Accelerate">↑</button></span
+            >
+          </section>
+          <section class="flight">
+            <button data-code="KeyQ" aria-label="Descend">↓</button
+            ><button data-code="KeyE" aria-label="Climb">↑</button>
           </section>
         </div>
         <div id="notice" role="status"></div>
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
-          >© OpenStreetMap contributors</a
-        >
+        <div id="credit">
+          <a href="credits/">Credits</a>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+            >© OpenStreetMap contributors</a
+          >
+        </div>
       </div>
     </main>
   </body>

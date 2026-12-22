@@ -1,7 +1,7 @@
 Coastline and landmarks © OpenStreetMap contributors, ODbL 1.0
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
-The projected data in shore.json and bay.json are provided under the same licence.
+The projected data in shore.json, bay.json and sabunike.json are provided under the same licence.
 Metres southeast and northeast from 44.261 N 15.165 E (WGS84).
 Visual approximation only. Depths, buildings and landscape are invented.
 Gravelly Sand by Dario Barresi, Poly Haven, CC0
