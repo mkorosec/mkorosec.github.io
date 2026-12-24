@@ -1,14 +1,19 @@
 Coastline and landmarks © OpenStreetMap contributors, ODbL 1.0
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
-The projected data in shore.json, bay.json and sabunike.json are provided under the same licence.
+The projected data in shore.json, bay.json, far.json, sites.json, region.json, sabunike.json, sabunike-ground.json and mulo.json are provided under the same licence.
 Metres southeast and northeast from 44.261 N 15.165 E (WGS84).
-Visual approximation only. Depths, buildings and landscape are invented.
+Visual approximation only, not for navigation. Depths and landscape are invented, and so are the houses of Nin.
+In Sabunike the building outlines, public roads and green areas are mapped. Heights, roof shapes,
+façades, windows, balconies, garden walls and plants are invented.
+In Mulo the building outlines are mapped, heights and roof shapes are invented. The edges of the forest
+and the paths beside it are mapped, its trees are invented.
+The car parks, the roads and paths to the beaches, the boardwalks and the salt marsh are mapped. The parked cars are invented.
 Gravelly Sand by Dario Barresi, Poly Haven, CC0
 https://polyhaven.com/a/gravelly_sand
 Three.js r180, MIT, see THREE-LICENSE.txt
 
-Mountain panorama (assets/ridge.webp) and outer terrain relief
+Mountain panorama (assets/ridge.webp), outer terrain relief and the heights of the land around Sabunike
 produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
 The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30
 https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf

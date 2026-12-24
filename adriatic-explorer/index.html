@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#183c48" />
     <title>Sabunike · Adriatic Explorer</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-ClPWrSKb.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-core-Dl5YgA0k.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-53GDolfP.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Cu6NO130.css">
+    <script type="module" crossorigin src="./assets/index-mz-PMp5s.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-CbC7IYyR.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-NOqmLLHT.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BKiOBmL6.css">
   </head>
   <body>
     <main>
@@ -94,11 +94,14 @@
                   <path id="plus" d="M10 7v6" />
                 </svg>
               </button>
-              <button id="fold" aria-label="Collapse map" aria-expanded="true" title="Collapse map">
-                <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" /></svg>
+              <button id="full" aria-label="Open the full map" title="Open the full map" aria-pressed="false">
                 <svg class="map-icon" viewBox="0 0 24 24">
                   <path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17" />
                 </svg>
+                <svg class="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg>
+              </button>
+              <button id="fold" aria-label="Collapse map" aria-expanded="true" title="Collapse map">
+                <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" /></svg>
               </button>
             </div>
             <svg id="map" viewBox="0 0 250 208" role="group" aria-label="North-up map of the bay">
@@ -114,6 +117,7 @@
                 <path id="canals" />
                 <path id="strands" />
                 <g class="detail-only">
+                  <path id="lots" />
                   <path id="streets" />
                   <path id="paths" />
                   <path id="ramparts" />
@@ -126,7 +130,7 @@
                 <path d="M229 23l-5 15 5-3 5 3Z" fill="#eafffb" />
                 <text x="229" y="18" text-anchor="middle">N</text>
                 <path d="M13 191v4h29v-4" stroke="#d7f0eb" stroke-width="1.25" fill="none" />
-                <text id="scale" x="12" y="186">500 m</text>
+                <text id="scale" x="12" y="186">750 m</text>
               </g>
               <path id="sightline" />
               <g id="pins"></g>
@@ -135,6 +139,46 @@
                 <path d="M0-8 5.3 6 0 4-5.3 6Z" fill="#fff" stroke="#09344b" stroke-width="1.3" />
               </g>
             </svg>
+            <div id="atlas-box">
+              <svg id="atlas" role="group" aria-label="North-up map of the bay and the coast around it">
+                <g id="atlas-ground">
+                  <path id="atlas-land" />
+                  <use href="#marsh" />
+                  <use href="#saltworks" />
+                  <use href="#strands" />
+                  <use href="#canals" />
+                  <g class="detail-only">
+                    <use href="#lots" />
+                    <use href="#paths" />
+                    <use href="#streets" />
+                    <use href="#ramparts" />
+                    <use href="#churches" />
+                  </g>
+                  <use href="#crossings" />
+                  <g id="atlas-fog"></g>
+                  <path id="atlas-coast" />
+                </g>
+                <path id="atlas-line" />
+                <g id="atlas-pins"></g>
+                <g id="atlas-boat">
+                  <circle r="15" fill="#87f4ff" opacity=".27" />
+                  <path d="M0-12 8 9 0 6-8 9Z" fill="#fff" stroke="#09344b" stroke-width="1.5" />
+                </g>
+              </svg>
+              <div class="magnify">
+                <button id="atlas-plus" aria-label="Zoom in">+</button>
+                <button id="atlas-minus" aria-label="Zoom out">−</button>
+              </div>
+              <div class="legend">
+                <span>
+                  <svg viewBox="0 0 112 8"><path id="atlas-bar" /></svg>
+                  <span id="atlas-scale"></span>
+                </span>
+                <span><i class="clear"></i>You can go here</span>
+                <span><i class="fog"></i>Not open yet</span>
+                <small>© OpenStreetMap contributors</small>
+              </div>
+            </div>
             <div class="target-panel">
               <div class="choice">
                 <select id="target" aria-label="Point of interest"></select>
@@ -151,6 +195,7 @@
                 <button id="look" title="Point the camera at this landmark">Look at</button>
                 <button id="visit" title="Move the boat to open water nearby">Start nearby</button>
               </div>
+              <button id="autopilot" title="Let the boat drive there by itself" aria-pressed="false">Autopilot</button>
               <button id="apartment">
                 <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8m-16-2v11h5v-6h4v6h5V9" /></svg>
                 <span>Set apartment pin</span>
@@ -184,6 +229,7 @@
                   <use href="#saltworks" />
                   <use href="#canals" />
                   <use href="#strands" />
+                  <use href="#lots" />
                   <use href="#paths" />
                   <use href="#streets" />
                   <use href="#crossings" />
@@ -227,7 +273,7 @@
           <strong>Sabunike</strong> · Bay of Nin, Croatia
           <p>
             Hold W to accelerate. Hold S to brake, then reverse. Space stops the boat. Steer with A and D or
-            use the arrow keys. Hold Shift together with W for a turbo boost.
+            use the arrow keys. Hold Shift together with W for a turbo boost. Hold X for ludicrous speed.
           </p>
           <p>
             Drag to look around. Scroll or pinch to zoom out above the bay. C changes camera. R resets the
@@ -239,6 +285,7 @@
           <p>
             Press M or tap the pin to choose a place or mark your apartment. The arrow shows the direction
             from the bow. Distance is a straight line. Look at turns the camera. Start nearby moves the boat.
+            Autopilot drives there by itself until you steer.
           </p>
           <p class="touch-help">
             Hold ↑ for power and ↓ for reverse. Hold both to stop. Drag from the side margins to scroll away.
@@ -275,6 +322,7 @@
             ><button data-code="KeyE" aria-label="Climb">↑</button>
           </section>
         </div>
+        <div id="trip"><span id="trip-text" role="status"></span> <span id="trip-range"></span></div>
         <div id="notice" role="status"></div>
         <div id="credit">
           <a href="credits/">Credits</a>
