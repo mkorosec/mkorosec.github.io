@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Building A · Mistral 5 Flash + Nano swarm</title>
+    <script type="module" crossorigin src="../../assets/index-zzeeah5N.js"></script>
+    <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="../../assets/OrbitControls-4rtUISow.js">
+    <link rel="stylesheet" crossorigin href="../../assets/index-BLqkdaR_.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive 3D model of the building"></canvas>
+
+    <header id="title-block">
+      <h1>Building A</h1>
+      <p>Five adjoining residential sections, interactive reconstruction</p>
+    </header>
+
+    <div id="ui"></div>
+    <div id="labels" aria-hidden="true"></div>
+
+    <div id="error-panel" role="alert" hidden></div>
+
+    <noscript>
+      <p class="noscript-note">
+        This digital twin needs JavaScript and WebGL. Enable JavaScript to explore the interactive 3D
+        model.
+      </p>
+    </noscript>
+
+    <script>
+      // Boot guard: shows the error panel when WebGL is unavailable or a
+      // module fails to load (main.js sets window.__twinBooted on success).
+      (function () {
+        var panel = document.getElementById('error-panel');
+        function fail(message) {
+          if (!panel) return;
+          panel.hidden = false;
+          panel.textContent = message;
+        }
+        window.__twinFail = fail;
+        window.addEventListener('error', function (event) {
+          if (event && event.message) fail('Error: ' + event.message);
+        });
+        setTimeout(function () {
+          if (!window.__twinBooted) {
+            fail('The 3D view did not start. WebGL may be unavailable or a module failed to load.');
+          }
+        }, 10000);
+      })();
+    </script>
+  </body>
+</html>

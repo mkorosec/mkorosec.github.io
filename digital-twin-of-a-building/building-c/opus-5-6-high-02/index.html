@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Building C · Opus 5.6</title>
+<!-- The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-DdfTKGqp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bf_kyD5Q.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D view of the house. Drag to look or orbit, scroll or pinch to zoom, arrow keys to move."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="loading" role="status">Building the house…</div>
+<div id="error" role="alert" hidden></div>
+<nav id="views" aria-label="Views">
+  <button data-view="driveway">Driveway</button><button data-view="terrace">Terrace</button><button data-view="living">Living room</button><button data-view="front">Front</button><button data-view="overhead">Overhead</button><button data-view="overview">Overview</button>
+</nav>
+<button id="menu" aria-expanded="false" aria-controls="panel">Model</button>
+<aside id="panel" aria-label="Model controls" hidden>
+  <fieldset><legend>Floor</legend><div class="seg" id="floors"><button data-floor="all" aria-pressed="true">Both</button><button data-floor="ground" aria-pressed="false">Ground</button><button data-floor="upper" aria-pressed="false">Upper</button></div></fieldset>
+  <label class="row"><input type="checkbox" id="roof" checked> Roof</label>
+  <label class="row"><input type="checkbox" id="plants" checked> Trees and pergola</label>
+  <label class="row"><input type="checkbox" id="cut"> Cutaway</label>
+  <input type="range" id="cutpos" min="0" max="100" value="30" aria-label="Cutaway depth" hidden>
+  <label class="row"><input type="checkbox" id="labelsOn"> Room labels</label>
+  <label class="field">Space <select id="unit"><option value="">None</option></select></label>
+  <div id="info" aria-live="polite"></div>
+  <p class="hint">Drag to orbit or look around. Scroll or pinch to zoom, or to walk when indoors. Arrow keys move, <kbd>Q</kbd>/<kbd>E</kbd> turn, <kbd>1</kbd> to <kbd>6</kbd> pick a view, <kbd>Esc</kbd> returns to the overview.</p>
+</aside>
+<div id="pad" hidden aria-label="Walk controls"><button data-move="f" aria-label="Walk forward">▲</button><button data-move="l" aria-label="Step left">◀</button><button data-move="r" aria-label="Step right">▶</button><button data-move="b" aria-label="Walk back">▼</button></div>
+<noscript>This model needs JavaScript.</noscript>
+</body>
+</html>
