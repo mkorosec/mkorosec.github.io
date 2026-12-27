@@ -1,19 +1,29 @@
 Coastline and landmarks © OpenStreetMap contributors, ODbL 1.0
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
-The projected data in shore.json, bay.json, far.json, sites.json, region.json, sabunike.json, sabunike-ground.json and mulo.json are provided under the same licence.
+The projected data in shore.json, bay.json, far.json, sites.json, region.json, sabunike.json, sabunike-ground.json, mulo.json, nin.json, nin-ground.json, east.json, east-ground.json, east-landmarks.json, ricina.json, zecevo.json, vir.json, privlaka.json, vir-houses.json, vir-landmarks.json, south.json, south-houses.json and south-landmarks.json are provided under the same licence.
 Metres southeast and northeast from 44.261 N 15.165 E (WGS84).
-Visual approximation only, not for navigation. Depths and landscape are invented, and so are the houses of Nin.
+Visual approximation only, not for navigation. Depths and landscape are invented, and so are the heights, roofs and façades of the houses.
 In Sabunike the building outlines, public roads and green areas are mapped. Heights, roof shapes,
 façades, windows, balconies, garden walls and plants are invented.
 In Mulo the building outlines are mapped, heights and roof shapes are invented. The edges of the forest
 and the paths beside it are mapped, its trees are invented.
+On the east shore between Nin and Mulo the building outlines, public roads and paths, green areas and three piers
+are mapped. Heights, roof shapes, façades, garden walls, plants and the height of the piers are invented.
+In the bay of Ričina and on Zečevo the coastline, the areas of wood, scrub, rock and field, the ways, the outlines
+of the buildings and the places of two lights, a beach bar and a car park are mapped. The depths, the rocks at the
+shore, single plants, most stone walls, the shape of the buildings and bars, the place of the second bar, the
+sunshades, loungers and towels and the parked cars are invented.
+On Vir and the coast of Privlaka the coastline, the areas, the ways, the building outlines and the course of the
+bridge are mapped. The height and pillars of the bridge, most heights and roofs, the shape of the castle and the
+church, the depths, plants and garden walls are invented. At Bilotinjak the steps and the car park are mapped, the
+cliffs, the parked cars and the things on the beach are invented.
 The car parks, the roads and paths to the beaches, the boardwalks and the salt marsh are mapped. The parked cars are invented.
 Gravelly Sand by Dario Barresi, Poly Haven, CC0
 https://polyhaven.com/a/gravelly_sand
 Three.js r180, MIT, see THREE-LICENSE.txt
 
-Mountain panorama (assets/ridge.webp), outer terrain relief and the heights of the land around Sabunike
+Mountain panorama (assets/ridge.webp), outer terrain relief and the heights of the land around Sabunike, Ričina, Vir and Privlaka
 produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
 The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30
 https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf

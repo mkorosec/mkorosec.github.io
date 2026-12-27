@@ -6,16 +6,16 @@
     <meta name="theme-color" content="#183c48" />
     <title>Sabunike · Adriatic Explorer</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-mz-PMp5s.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-core-CbC7IYyR.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-NOqmLLHT.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BKiOBmL6.css">
+    <script type="module" crossorigin src="./assets/index-BwK0Z4V-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-QcLvGufa.js">
+    <link rel="modulepreload" crossorigin href="./assets/three--UBULUNG.js">
+    <link rel="stylesheet" crossorigin href="./assets/index--a611aT9.css">
   </head>
   <body>
     <main>
       <canvas
         tabindex="0"
-        aria-label="Explore Sabunike by boat. WASD or arrows to move, drag to look, M for places, C for camera, R to reset."
+        aria-label="Explore Sabunike by boat. WASD or arrows to move, drag to look, M for places, C for camera, G for another boat, T to choose one with figures and a tour, H for the sails or the wing, R to reset."
       ></canvas>
       <div id="status" role="status" aria-busy="true">Loading Sabunike…</div>
       <div id="hud" hidden>
@@ -48,10 +48,23 @@
               <rect x="10" y="10" width="4" height="4" rx="1.2" />
             </svg>
           </button>
+          <button id="sup" aria-label="Paddle a board" title="Paddle a board (P)" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 2.6c3 2.7 4.1 6 4.1 10 0 3.6-1.1 6.7-4.1 8.9-3-2.2-4.1-5.3-4.1-8.9 0-4 1.1-7.3 4.1-10Z" />
+              <path d="M19 2.5v12M17.3 2.5h3.4M19 14.5c1.6 1.3 1.9 4.4 0 7-1.9-2.6-1.6-5.7 0-7Z" />
+            </svg>
+          </button>
+          <button id="anchor" aria-label="Drop the anchor" title="Drop the anchor (N)" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="4.8" r="2.1" />
+              <path d="M12 6.9v14M8.2 10.4h7.6M4 13.6c.4 4.5 3.6 7.3 8 7.3s7.6-2.8 8-7.3M4 13.6l-1.5 2.5M4 13.6l2.7 1.3M20 13.6l1.5 2.5M20 13.6l-2.7 1.3" />
+            </svg>
+          </button>
           <button id="daylight" data-value="afternoon" aria-label="Daylight" title="Daylight (L)">
             <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4.2" />
-              <path d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+              <circle class="sun" cx="12" cy="12" r="4.2" />
+              <path class="moon" d="M19.6 14.4A8.2 8.2 0 1 1 9.6 4.4a6.6 6.6 0 0 0 10 10Z" />
+              <path class="sun" d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
             </svg>
           </button>
           <button id="water" data-value="calm" aria-label="Water" title="Water (B)">
@@ -109,9 +122,14 @@
                 <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse">
                   <path d="M29 0H0V29" fill="none" stroke="#aadce5" stroke-opacity=".14" stroke-width="1" />
                 </pattern>
+                <clipPath id="beyond"><path id="beyond-frame" /></clipPath>
               </defs>
               <g id="geography">
                 <path id="coast" />
+                <g clip-path="url(#beyond)">
+                  <use id="beyond-water" href="#beyond-frame" />
+                  <path id="beyond-land" />
+                </g>
                 <path id="marsh" />
                 <path id="saltworks" />
                 <path id="canals" />
@@ -274,10 +292,56 @@
           <p>
             Hold W to accelerate. Hold S to brake, then reverse. Space stops the boat. Steer with A and D or
             use the arrow keys. Hold Shift together with W for a turbo boost. Hold X for ludicrous speed.
+            Both also work with the drone and the board.
           </p>
           <p>
-            Drag to look around. Scroll or pinch to zoom out above the bay. C changes camera. R resets the
-            boat. Esc centres the view and releases focus.
+            Drag to look around. Scroll or pinch to zoom out above the bay. C changes camera, and shows the
+            drone from behind while it flies. R resets the boat. Esc centres the view and releases focus.
+          </p>
+          <p>
+            Press G or tap the name of the boat to change it, when it lies still. The small boat is slow and
+            light and goes where it is shallow. The yacht is heavy, needs a metre of water and a long way
+            to turn and to stop. The water scooter is quick, jumps off the waves in Bura and steers well only
+            while you hold W. If it is too shallow for a boat, it waits in the nearest deeper water.
+          </p>
+          <p>
+            Press T or tap the key to choose your boat like at a rental: all eight vehicles with speed, range
+            and fuel, and a tour of each. Drag to turn it, and take the next one with ← and → or a swipe over
+            the card. Take it out puts you at its helm off Sabunike, also the next time you come back.
+          </p>
+          <p>
+            The sailboat goes by the wind alone, so B for the breeze gets it moving. You only steer, and the
+            sails trim themselves. The round sign shows your boat from above and the arrow where the wind comes
+            from. No boat can sail into the red part: the sails flap and it stops. Steer away from the arrow
+            until they fill, and sail in a zigzag to get upwind. Space lets the sails go to stop. H or a tap on
+            the sign takes them down or sets them. W runs the small engine. Its mast is too high for the bridge
+            to Vir.
+          </p>
+          <p>
+            The wing foil needs the wind too, and you only steer. Turn its side to the wind. From about 8 knots the
+            board lifts out of the water, and it settles again when it gets too slow, too shallow or too close to the
+            wind. Hold Shift to pump the wing for a short lift and more speed. H lays the wing down or lifts it, and
+            without wind W paddles with your hands.
+          </p>
+          <p>
+            Stop the boat and press P or its button to paddle a stand-up board. Hold W for strokes, Shift
+            with W for quick ones, S to brake and go astern, Space to stop. With X you crouch and hold on.
+            A and D also turn on the spot. The board floats where the boat runs aground. The boat waits
+            where you left it, and P brings you back. R puts the board beside the boat again.
+          </p>
+          <p>
+            Press N or tap the anchor to drop it from an almost stopped boat, in up to 6 m of water. The boat
+            then stays in a small circle and swings into the wind. Press J or tap Swim to slip over the
+            side. Hold W for front crawl, Shift with W to sprint, and X for ludicrous speed. Steer with A and
+            D. C shows you from behind. Near the beach you can stand. You can go 400 m from the boat. The arrow
+            on the button points to the boat, and J takes you back from anywhere. Raise the anchor with N before
+            you drive on.
+          </p>
+          <p>
+            L or the sun button changes the light: afternoon, night, morning, midday. B or the wave button
+            changes the water: calm, breeze and Bura, the strong wind from the northeast. In both winds
+            the boat drifts and is slower against the waves. Hold Space, or ↑ and ↓ together, to keep it in
+            place.
           </p>
           <p>
             V or the speaker button turns the sound of waves, wind and engine on or off.
@@ -285,11 +349,12 @@
           <p>
             Press M or tap the pin to choose a place or mark your apartment. The arrow shows the direction
             from the bow. Distance is a straight line. Look at turns the camera. Start nearby moves the boat.
-            Autopilot drives there by itself until you steer.
+            Autopilot drives there by itself until you steer, and says first how long a longer trip takes.
           </p>
           <p class="touch-help">
             Hold ↑ for power and ↓ for reverse. Hold both to stop. Drag from the side margins to scroll away.
-            Hold the amber button above ↑ for full throttle with turbo.
+            Hold the amber button above ↑ for full throttle with turbo, and the red one beside it for the
+            rocket. In the water they make you sprint and reach ludicrous speed.
           </p>
           <small>Recreated coast and simulated depths. Never use for navigation.</small>
         </aside>
@@ -299,18 +364,60 @@
             <path id="pointer" d="M24 3v7" /></svg
           ><span>0.0</span><small>KN</small>
         </div>
-        <div id="hints">
-          <kbd>W</kbd><kbd>S</kbd> Throttle <i></i><kbd>Shift</kbd> Turbo <i></i><kbd>A</kbd><kbd>D</kbd> Steer <i></i>Drag <i></i
-          ><kbd>R</kbd> Reset <i></i><kbd>M</kbd> Places <i></i><kbd>F</kbd> Drone <i></i><kbd>L</kbd> Day <i></i><kbd>B</kbd> Water <i></i><kbd>V</kbd> Sound <i></i><kbd>Q</kbd><kbd>E</kbd>
-          Down/Up
+        <div id="offer" hidden>
+          <button id="offer-open">Choose your boat</button>
+          <button id="offer-close" aria-label="Not now">
+            <svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg>
+          </button>
         </div>
+        <div id="boats">
+          <button id="boat" aria-label="Change boat" aria-describedby="boat-name" title="Change boat (G)">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 14h18l-2.6 5H6.2L3 14ZM7 14V9.5h6.5L17 14M10 9.5V6" />
+            </svg>
+            <span id="boat-name"></span>
+            <svg class="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg><kbd aria-hidden="true">G</kbd>
+          </button>
+          <button id="rent" aria-label="Choose your boat, with figures and a tour" title="Choose your boat (T)">
+            <svg viewBox="0 0 24 24">
+              <circle cx="8" cy="8" r="4.6" />
+              <path d="m11.3 11.3 8.7 8.7M16.6 16.6l2.6-2.6M8 8v.1" />
+            </svg>
+            <kbd aria-hidden="true">T</kbd>
+          </button>
+        </div>
+        <button id="wind" hidden>
+          <svg viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="21" />
+            <g class="from">
+              <path class="shut" d="M24 24 11.1 7.4a21 21 0 0 1 25.8 0Z" />
+              <path d="M24 0v11m-4.5-4.5L24 11l4.5-4.5" />
+            </g>
+            <path class="hull" d="M24 14c3.4 4.4 4.7 10 3.8 18h-7.6c-.9-8 .4-13.6 3.8-18Z" /></svg
+          ><span></span><kbd aria-hidden="true">H</kbd>
+        </button>
+        <div id="hints">
+          <kbd>W</kbd><kbd>S</kbd> <span class="motor">Throttle</span><span class="hands">Paddle</span> <i></i><kbd>Shift</kbd> <span class="motor">Turbo</span><span class="hands">Pump</span> <span class="wild"><i></i><kbd>X</kbd> Ludicrous speed</span> <i></i><kbd>A</kbd><kbd>D</kbd> Steer <i></i>Drag <i></i
+          ><kbd>R</kbd> Reset <i></i><kbd>M</kbd> Places <span class="deck"><i></i><kbd>F</kbd> Drone <i></i><kbd>P</kbd> Board</span> <span class="moor"><i></i><kbd>N</kbd> Anchor</span> <i></i><kbd>L</kbd> Day <i></i><kbd>B</kbd> Water <i></i><kbd>V</kbd> Sound <span class="flight"><i></i><kbd>Q</kbd><kbd>E</kbd> Down/Up</span>
+        </div>
+        <button id="swim" hidden>
+          <svg class="dive" viewBox="0 0 24 24">
+            <circle cx="17.5" cy="8" r="2.2" />
+            <path d="m4.5 13 5-5.5 5.5 5.5M2 18c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2" />
+          </svg>
+          <svg class="arrow" viewBox="0 0 24 24"><path d="m12 2 7 19-7-4-7 4Z" /></svg>
+          <span></span><small></small><kbd aria-hidden="true">J</kbd>
+        </button>
         <div id="touch">
           <section>
             <button data-code="KeyA" aria-label="Steer left">←</button
             ><button data-code="KeyD" aria-label="Steer right">→</button>
           </section>
           <section>
-            <button data-code="KeyS" aria-label="Brake and reverse">↓</button
+            <span class="boost"
+              ><button data-code="KeyX" aria-label="Rocket"
+                ><svg viewBox="0 0 24 24"><path d="M12 2c3.4 2.6 4.5 6.3 4 11H8c-.5-4.7.6-8.4 4-11ZM8 10l-3 3.5V17l3-1.5M16 10l3 3.5V17l-3-1.5M10 17l2 5 2-5" /></svg></button
+              ><button data-code="KeyS" aria-label="Brake and reverse">↓</button></span
             ><span class="boost"
               ><button data-code="Turbo" aria-label="Turbo"
                 ><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6M6 20l6-6 6 6" /></svg></button
@@ -331,6 +438,7 @@
           >
         </div>
       </div>
+      <dialog id="rental"></dialog>
     </main>
   </body>
 </html>
