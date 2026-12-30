@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Koncept kataloga hiš v 3D</title>
+  <link rel="icon" href="../favicon.svg">
+  <script type="module" crossorigin src="../assets/index-Ce_QtdLO.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/base-B-TvbzHO.js">
+  <link rel="modulepreload" crossorigin href="../assets/three.module-DCaEJSWE.js">
+  <link rel="stylesheet" crossorigin href="../assets/base-T6IATP2p.css">
+  <link rel="stylesheet" crossorigin href="../assets/index-BpR6iKOw.css">
+</head>
+<body>
+  <p class="concept">Koncept za predstavitev. To ni uradna spletna stran podjetja Lumar. <a href="../index.html">Vse hiše v 3D</a></p>
+
+  <section class="story" id="zgodba" aria-label="Kako nastane Eos D 134">
+    <div class="sticky">
+      <!-- This is the whole integration: one script and one element. -->
+      <lumar-house house="eos-d-134" ui="none" loading="eager" title="Eos D 134 v 3D"></lumar-house>
+      <div class="scrim"></div>
+      <div class="step" data-at="0 .1"><h1>Eos D 134</h1><p>Pomaknite se navzdol. Hiša se bo zgradila pred vami, nato vstopite.</p></div>
+      <div class="step" data-at=".17 .335"><h2>Montaža</h2><ul><li>Konstrukcija zunanjih in notranjih sten</li><li>Stropna in strešna konstrukcija</li><li>Okna in vhodna vrata</li><li>Transport, avtodvigalo in gradbeni oder</li></ul></div>
+      <div class="step" data-at=".355 .485"><h2>Streha in fasada</h2><ul><li>Krovsko-kleparska dela</li><li>Fasadni sistem</li><li>Zunanje in notranje okenske police</li></ul></div>
+      <div class="step" data-at=".505 .62"><h2>Delno finaliziran objekt</h2><p>Vse, kar ste videli doslej, in še:</p><ul><li>Grobi razvod elektrike in vode</li><li>Ogrevanje in prezračevanje z rekuperacijo</li><li>Estrih ter suhomontažno zapiranje stropov</li></ul></div>
+      <div class="step" data-at=".64 .775"><h2>Finaliziran objekt</h2><p>Vse iz prejšnje faze in še:</p><ul><li>Keramičarska in parketarska dela</li><li>Notranje stopnice in vrata</li><li>Sanitarna oprema in armature</li><li>Fina montaža elektrike in slikopleskarska obdelava</li></ul><p class="small">Pohištvo je prikazano za občutek prostora.</p></div>
+      <div class="step end" data-at=".955 1.01"><h2>Dobrodošli doma</h2><p>42,7 m² dnevnega prostora s kuhinjo, z izhodom na pokrito teraso.</p><p class="acts"><button type="button" class="main" id="enter">Razglejte se sami</button> <a href="https://www.lumar.si/hise/avantgarde/eos/eos-d-134">Stran hiše na lumar.si</a></p></div>
+      <button type="button" class="main leave" id="leave" hidden>Nazaj na stran</button>
+      <a class="skip" href="#katalog">Preskoči na katalog</a>
+    </div>
+  </section>
+
+  <section class="catalog" id="katalog">
+    <header><h2>Hiše v istem merilu</h2><p>Iz vsake družine je prikazana ena različica. Primerjajte velikosti na prvi pogled. Hiše, ki ne ustrezajo izbiri, se pogreznejo.</p></header>
+    <form class="filters" aria-label="Filtri">
+      <fieldset><legend>Spalnice</legend><div id="beds"></div></fieldset>
+      <fieldset><legend>Streha</legend><div id="roof"></div></fieldset>
+      <label class="range"><span>Največ <output id="maxout"></output></span><input type="range" id="max" min="100" max="215" step="5" value="215"></label>
+      <p id="count" role="status"></p>
+    </form>
+    <div class="table" id="table"><aside class="info" id="info" hidden></aside></div>
+    <ul class="names" id="names"></ul>
+    <p class="small">Makete so shematske. Osnovna plošča ustreza objavljenim zunanjim meram, višina in oblika sta poenostavljeni. Podatki so z lumar.si, prebrani 30. 12. 2026. Število spalnic je prešteto iz objavljenih imen prostorov.</p>
+  </section>
+
+  <section class="embed" id="vgradnja">
+    <h2>Vgradnja na obstoječo stran</h2>
+    <p>Predstavitev zgoraj teče v tem elementu. Deluje v katerem koli sistemu za urejanje vsebin.</p>
+    <pre><code>&lt;script type="module" src="https://vasa-domena/embed.js"&gt;&lt;/script&gt;
+&lt;lumar-house house="eos-d-134"&gt;&lt;/lumar-house&gt;</code></pre>
+  </section>
+</body>
+</html>
