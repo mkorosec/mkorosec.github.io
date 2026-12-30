@@ -59,6 +59,7 @@ function head({ title, description, css = [], canonical }) {
 <meta name="theme-color" content="${SITE.themeDark}" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="${SITE.themeLight}" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex">
 <title>${esc(title)}</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">

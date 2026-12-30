@@ -2,7 +2,7 @@
    CACHE is a hash of the precached bytes, so any content change invalidates
    the old cache automatically. */
 
-var CACHE = 'games-e401d0731a4f';
+var CACHE = 'games-793f9928bbb2';
 
 var PRECACHE = [
   "./",
