@@ -230,6 +230,9 @@
     });
   }
 
+  /* The wall and strip show tiles of about 220px, so they load the 480px copy. */
+  function thumb(p) { return p.image.replace(/\.jpg$/, '-480.jpg'); }
+
   /* ---------- experiment: local mirror ---------- */
   function renderLocalGrid() {
     var host = document.querySelector('[data-ig-local]');
@@ -286,7 +289,7 @@
     host.innerHTML = withImg.map(function (p) {
       var esc = function (t) { return String(t || '').replace(/"/g, '&quot;'); };
       return '<a class="ig-wall__tile" href="' + p.permalink + '" target="_blank" rel="noopener">' +
-               '<img src="' + p.image + '" width="1000" height="1000" loading="lazy"' +
+               '<img src="' + thumb(p) + '" width="480" height="480" loading="lazy"' +
                  ' decoding="async" alt="' + esc(p.alt) + '">' +
                (p.caption ? '<span class="ig-wall__cap">' + p.caption + '</span>' : '') +
              '</a>';
@@ -307,7 +310,7 @@
     }
     var tile = function (p) {
       return '<a class="ig-strip__tile" href="' + p.permalink + '" target="_blank" rel="noopener">' +
-               '<img src="' + p.image + '" width="1000" height="1000" loading="lazy" decoding="async" alt="' +
+               '<img src="' + thumb(p) + '" width="480" height="480" loading="lazy" decoding="async" alt="' +
                  (p.alt || '').replace(/"/g, '&quot;') + '">' +
                (p.caption ? '<span class="ig-strip__cap">' + p.caption + '</span>' : '') +
              '</a>';

@@ -153,8 +153,6 @@
       t:'It was quite hard to switch from one language to another.|But if you’re mentally rested, it’s no problem.' },
     { s:['all','world'], c:'Ramona Irgolič · Dnevnik, 2025',
       t:'Where will the road take me next?|Far.' },
-    { s:['all','record'], c:'Planet TV, 2025',
-      t:'Officially the 4th longest legs on the planet —|who wouldn’t stop at that fact?' },
     { s:['all','record'], c:'On the measurement',
       t:'I have a Thai modelling agency to thank —|they measured me.' },
     { s:['all','record'], c:'Marc Forster, director · Quantum of Solace',

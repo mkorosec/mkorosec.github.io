@@ -1,7 +1,8 @@
 /* ============================================================
    WORLD MAP — the ten homes and the stages between them
    Leaflet is self-hosted (assets/vendor/leaflet).
-   Map tiles come from CARTO; see privacy note on the contact page.
+   The land outline is a local file (world-outline.js): no tile server,
+   no API key, no third-party request.
    ============================================================ */
 (function () {
   'use strict';
@@ -29,7 +30,9 @@
 
   var map = L.map(el, {
     scrollWheelZoom: false,        // don't hijack the page scroll
-    worldCopyJump: true,
+    minZoom: 2,
+    maxZoom: 5,                    // the outline is too coarse beyond this
+    maxBounds: [[-60, -180], [85, 180]],
     attributionControl: true
   }).setView([22, 20], 2);
 
@@ -37,10 +40,10 @@
   map.on('focus', function () { map.scrollWheelZoom.enable(); });
   map.on('blur',  function () { map.scrollWheelZoom.disable(); });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://carto.com/attributions">CARTO</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    maxZoom: 8,
-    minZoom: 2
+  L.geoJSON(window.WORLD_OUTLINE, {
+    interactive: false,
+    attribution: 'Natural Earth',
+    style: { color: '#3a3a40', weight: 0.7, fillColor: '#1d1d21', fillOpacity: 1 }
   }).addTo(map);
 
   var dot = function (kind) {
